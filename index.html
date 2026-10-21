@@ -1,0 +1,67 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/jpeg" href="assets/logo-web.jpg">
+    <link rel="apple-touch-icon" href="assets/logo-web.jpg">
+    <meta name="theme-color" content="#071b3d">
+    <title>Galaxy Cinema | Trang chủ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <script src="js/home.js" defer></script>
+  </head>
+  <body class="has-cinema-effects" data-page="home">
+    <div data-site-header></div>
+    <main>
+      <section id="banner" class="home-banner" aria-label="Phim nổi bật" aria-roledescription="băng chuyền">
+        <div class="banner-carousel" data-banner-carousel role="region" aria-roledescription="carousel" aria-label="Phim nổi bật" tabindex="0">
+          <div class="banner-slide-container" data-banner-slide aria-live="off"></div>
+          <div class="banner-controls">
+            <button class="banner-arrow" type="button" data-banner-control="previous" aria-label="Phim trước">‹</button>
+            <div class="banner-dots" data-banner-dots role="group" aria-label="Chọn phim nổi bật"></div>
+            <button class="banner-arrow" type="button" data-banner-control="next" aria-label="Phim sau">›</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="cinema-marquee" aria-label="Khẩu hiệu Galaxy Cinema">
+        <p class="cinema-marquee-accessible">Phim như sống | Sống như phim</p>
+        <div class="cinema-marquee-viewport" aria-hidden="true">
+          <div class="cinema-marquee-track">
+            <span>Phim như sống</span><span class="marquee-separator">|</span><span>Sống như phim</span>
+            <span class="marquee-separator">•</span>
+            <span>Phim như sống</span><span class="marquee-separator">|</span><span>Sống như phim</span>
+            <span class="marquee-separator">•</span>
+            <span>Phim như sống</span><span class="marquee-separator">|</span><span>Sống như phim</span>
+          </div>
+        </div>
+      </div>
+
+      <section id="phim-dang-chieu" class="movie-section" aria-labelledby="now-showing-heading">
+        <div class="movie-section-inner" data-reveal>
+          <header class="movie-section-heading">
+            <p class="section-eyebrow">Khám phá phim</p>
+            <h2 id="now-showing-heading">Phim đang chiếu</h2>
+          </header>
+          <div class="movie-grid" data-home-grid="đang chiếu"></div>
+        </div>
+      </section>
+
+      <section id="phim-sap-chieu" class="movie-section movie-section-upcoming" aria-labelledby="upcoming-heading">
+        <div class="movie-section-inner" data-reveal>
+          <header class="movie-section-heading">
+            <p class="section-eyebrow">Sắp ra mắt</p>
+            <h2 id="upcoming-heading">Phim sắp chiếu</h2>
+          </header>
+          <div class="movie-grid" data-home-grid="sắp chiếu"></div>
+        </div>
+      </section>
+
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

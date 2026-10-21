@@ -1,0 +1,846 @@
+:root {
+  --fx-fast: 220ms;
+  --fx-medium: 360ms;
+  --fx-page: 520ms;
+  --fx-long: 28s;
+  --fx-ease: cubic-bezier(0.2, 0.72, 0.2, 1);
+  --fx-ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body.has-cinema-effects {
+  animation: cinema-page-fade var(--fx-page) var(--fx-ease-soft) both;
+}
+
+body.has-cinema-effects main {
+  animation: cinema-page-arrive var(--fx-page) var(--fx-ease-soft) both;
+}
+
+body.has-cinema-effects button:not(:disabled),
+body.has-cinema-effects a[href],
+body.has-cinema-effects .movie-card,
+body.has-cinema-effects .primary-nav,
+body.has-cinema-effects .primary-links a::after,
+body.has-cinema-effects .menu-toggle-icon span,
+body.has-cinema-effects .movie-filter-control input,
+body.has-cinema-effects .movie-filter-control select,
+body.has-cinema-effects .booking-progress button,
+body.has-cinema-effects .booking-choice-card,
+body.has-cinema-effects .seat-button,
+body.has-cinema-effects .banner-dot::before,
+body.has-cinema-effects .online-preview-play {
+  transition-property: transform, opacity;
+  transition-duration: var(--fx-fast);
+  transition-timing-function: var(--fx-ease);
+}
+
+body.has-cinema-effects button:not(:disabled):active,
+body.has-cinema-effects a[href]:active {
+  transform: translateY(1px) scale(0.975);
+}
+
+body.has-cinema-effects button:focus-visible,
+body.has-cinema-effects a[href]:focus-visible,
+body.has-cinema-effects input:focus-visible,
+body.has-cinema-effects select:focus-visible {
+  box-shadow: 0 0 0 5px rgb(245 130 32 / 24%);
+}
+
+body.has-cinema-effects .booking-link,
+body.has-cinema-effects .banner-action-booking,
+body.has-cinema-effects .booking-next-button,
+body.has-cinema-effects .booking-confirm-button,
+body.has-cinema-effects .clear-filters-button,
+body.has-cinema-effects .movie-details-button,
+body.has-cinema-effects .movie-dialog-booking {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+body.has-cinema-effects .booking-link::after,
+body.has-cinema-effects .banner-action-booking::after,
+body.has-cinema-effects .booking-next-button::after,
+body.has-cinema-effects .booking-confirm-button::after,
+body.has-cinema-effects .clear-filters-button::after,
+body.has-cinema-effects .movie-details-button::after,
+body.has-cinema-effects .movie-dialog-booking::after {
+  position: absolute;
+  z-index: -1;
+  top: -35%;
+  bottom: -35%;
+  left: -48%;
+  width: 36%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 54%), transparent);
+  content: "";
+  opacity: 0;
+  transform: translateX(-150%) skewX(-18deg);
+  pointer-events: none;
+}
+
+body.has-cinema-effects .booking-link:hover::after,
+body.has-cinema-effects .banner-action-booking:hover::after,
+body.has-cinema-effects .booking-next-button:not(:disabled):hover::after,
+body.has-cinema-effects .booking-confirm-button:not(:disabled):hover::after,
+body.has-cinema-effects .clear-filters-button:not(:disabled):hover::after,
+body.has-cinema-effects .movie-details-button:not(:disabled):hover::after,
+body.has-cinema-effects .movie-dialog-booking:hover::after {
+  animation: cinema-button-sheen 540ms var(--fx-ease) both;
+}
+
+body.has-cinema-effects .site-header {
+  position: sticky;
+  top: 0;
+  transition: transform var(--fx-medium) var(--fx-ease), opacity var(--fx-medium) var(--fx-ease);
+  transform-origin: top center;
+}
+
+body.has-cinema-effects .site-header.is-scrolled {
+  transform: scaleY(0.96);
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 0 12px 34px rgb(7 27 61 / 15%);
+  backdrop-filter: blur(12px);
+}
+
+body.has-cinema-effects .primary-links a::after {
+  transform: scaleX(0);
+}
+
+body.has-cinema-effects .primary-links a[aria-current="page"]::after,
+body.has-cinema-effects .primary-links a:hover::after,
+body.has-cinema-effects .primary-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.page-scroll-progress {
+  position: fixed;
+  z-index: 300;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px rgb(245 130 32 / 56%);
+  opacity: 0.95;
+  pointer-events: none;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+}
+
+@media (max-width: 880px) {
+  body.has-cinema-effects .primary-nav {
+    transform: translateY(-8px);
+  }
+
+  body.has-cinema-effects .primary-nav.is-open {
+    transform: translateY(0);
+  }
+
+  body.has-cinema-effects .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  body.has-cinema-effects .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  body.has-cinema-effects .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+body.has-cinema-effects .home-banner,
+body.has-cinema-effects .movie-section,
+body.has-cinema-effects .watch-section,
+body.has-cinema-effects .booking-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+body.has-cinema-effects .home-banner::before,
+body.has-cinema-effects .movie-section::before,
+body.has-cinema-effects .watch-section::before,
+body.has-cinema-effects .booking-section::before {
+  position: absolute;
+  z-index: -1;
+  top: -7rem;
+  right: -8rem;
+  width: clamp(16rem, 34vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(39 197 232 / 21%), rgb(8 120 209 / 10%) 42%, transparent 72%);
+  content: "";
+  filter: blur(24px);
+  opacity: 0.64;
+  animation: cinema-light-drift var(--fx-long) ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+body.has-cinema-effects .movie-section::before {
+  top: -10rem;
+  right: auto;
+  left: -9rem;
+  width: clamp(18rem, 32vw, 32rem);
+  opacity: 0.45;
+}
+
+body.has-cinema-effects .watch-section::before {
+  top: auto;
+  right: -10rem;
+  bottom: -12rem;
+}
+
+body.has-cinema-effects .booking-section::before {
+  top: 18%;
+  right: auto;
+  left: -10rem;
+  width: clamp(16rem, 28vw, 29rem);
+  opacity: 0.42;
+}
+
+body.has-cinema-effects .home-banner::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 22%, rgb(255 255 255 / 60%) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 76% 16%, rgb(147 230 255 / 60%) 0 1px, transparent 2px),
+    radial-gradient(circle at 46% 72%, rgb(255 255 255 / 42%) 0 1px, transparent 2px),
+    radial-gradient(circle at 90% 62%, rgb(255 212 59 / 42%) 0 1px, transparent 2px);
+  background-size: 180px 170px, 230px 220px, 270px 250px, 320px 300px;
+  content: "";
+  opacity: 0.32;
+  animation: cinema-dust-drift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+body.has-cinema-effects .movie-section-inner,
+body.has-cinema-effects .watch-section-inner,
+body.has-cinema-effects .booking-section-inner,
+body.has-cinema-effects .banner-carousel {
+  position: relative;
+  z-index: 1;
+}
+
+body.has-cinema-effects.cinema-effects-ready .cinema-reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition-property: transform, opacity;
+  transition-duration: var(--fx-medium);
+  transition-timing-function: var(--fx-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+body.has-cinema-effects.cinema-effects-ready .cinema-reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.has-cinema-effects .cinema-grid-exiting {
+  animation: cinema-card-exit 190ms var(--fx-ease) both;
+  pointer-events: none;
+}
+
+body.has-cinema-effects .banner-slide.is-changing .banner-copy {
+  animation: cinema-banner-copy-in 520ms var(--fx-ease-soft) both;
+}
+
+body.has-cinema-effects .banner-slide.is-changing .banner-art {
+  animation: cinema-banner-art-in 580ms var(--fx-ease-soft) both;
+}
+
+body.has-cinema-effects .banner-slide.is-changing .banner-title {
+  animation: cinema-banner-line-in 500ms var(--fx-ease-soft) both;
+}
+
+body.has-cinema-effects .banner-slide.is-changing .banner-description {
+  animation: cinema-banner-line-in 500ms var(--fx-ease-soft) 90ms both;
+}
+
+body.has-cinema-effects .banner-slide.is-changing .banner-actions {
+  animation: cinema-banner-line-in 500ms var(--fx-ease-soft) 170ms both;
+}
+
+body.has-cinema-effects .banner-poster.is-ken-burns {
+  transform-origin: 52% 48%;
+  animation: cinema-ken-burns 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.cinema-marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: 0.95rem 0;
+  color: #ffffff;
+  background: linear-gradient(90deg, #06152f, #0b3268 48%, #06152f);
+  border-block: 1px solid rgb(39 197 232 / 28%);
+}
+
+.cinema-marquee-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cinema-marquee-viewport {
+  overflow: hidden;
+}
+
+.cinema-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.75rem);
+  color: #f4f8ff;
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+body.has-cinema-effects .cinema-marquee-track {
+  animation: cinema-marquee 34s linear infinite;
+}
+
+body.has-cinema-effects .cinema-marquee:hover .cinema-marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-separator {
+  color: var(--color-accent);
+  font-size: 1.15em;
+}
+
+body.has-cinema-effects .movie-card {
+  transform-style: preserve-3d;
+  transition-property: transform, opacity;
+  transition-duration: var(--fx-medium);
+  transition-timing-function: var(--fx-ease);
+}
+
+body.has-cinema-effects .movie-card:hover {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-5px);
+}
+
+body.has-cinema-effects .movie-card-poster {
+  transition-property: transform, opacity;
+  transition-duration: 440ms;
+  transition-timing-function: var(--fx-ease);
+}
+
+body.has-cinema-effects .movie-card:hover .movie-card-poster {
+  transform: scale(1.035);
+}
+
+body.has-cinema-effects .movie-dialog.is-opening .movie-dialog-panel {
+  animation: cinema-dialog-enter 280ms var(--fx-ease) both;
+}
+
+body.has-cinema-effects .movie-dialog.is-closing .movie-dialog-panel {
+  animation: cinema-dialog-exit 200ms var(--fx-ease) both;
+}
+
+body.has-cinema-effects .movie-dialog.is-opening::backdrop {
+  animation: cinema-backdrop-in 260ms ease-out both;
+}
+
+body.has-cinema-effects .movie-dialog.is-closing::backdrop {
+  animation: cinema-backdrop-out 190ms ease-in both;
+}
+
+body.has-cinema-effects .online-player-screen {
+  position: relative;
+  isolation: isolate;
+}
+
+body.has-cinema-effects .online-player-screen::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 1px solid rgb(101 225 249 / 68%);
+  border-radius: inherit;
+  box-shadow: inset 0 0 18px rgb(39 197 232 / 22%);
+  content: "";
+  opacity: 0.2;
+  animation: cinema-player-breathe 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+body.has-cinema-effects .online-preview-play {
+  position: relative;
+  isolation: isolate;
+}
+
+body.has-cinema-effects .online-preview-play::before,
+body.has-cinema-effects .online-preview-play::after {
+  position: absolute;
+  z-index: -1;
+  inset: -6px;
+  border: 1px solid rgb(116 229 255 / 72%);
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  animation: cinema-play-ripple 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+body.has-cinema-effects .online-preview-play::after {
+  animation-delay: 1.4s;
+}
+
+body.has-cinema-effects .booking-progress {
+  position: relative;
+  padding-top: 0.55rem;
+  --booking-progress-fill: 0;
+}
+
+body.has-cinema-effects .booking-progress::before,
+body.has-cinema-effects .booking-progress::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  content: "";
+}
+
+body.has-cinema-effects .booking-progress::before {
+  background: rgb(255 255 255 / 22%);
+}
+
+body.has-cinema-effects .booking-progress::after {
+  background: linear-gradient(90deg, var(--color-accent), #ffc43d);
+  transform: scaleX(var(--booking-progress-fill));
+  transform-origin: left center;
+  transition: transform 420ms var(--fx-ease);
+}
+
+body.has-cinema-effects .booking-step-panel.is-step-leaving {
+  position: absolute;
+  z-index: 2;
+  inset: clamp(0.9rem, 3vw, 1.65rem) clamp(0.9rem, 3vw, 1.65rem) auto;
+  pointer-events: none;
+  animation: cinema-step-out 190ms var(--fx-ease) both;
+}
+
+body.has-cinema-effects .booking-step-panel.is-step-entering {
+  animation: cinema-step-in 320ms var(--fx-ease) both;
+}
+
+body.has-cinema-effects .booking-flow {
+  position: relative;
+}
+
+body.has-cinema-effects .seat-map-screen::after {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: -35%;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 78%), transparent);
+  border-radius: 50%;
+  content: "";
+  opacity: 0;
+  transform: translateX(-170%);
+  animation: cinema-screen-sweep 5.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+body.has-cinema-effects .cinema-seat-enter {
+  animation: cinema-seat-arrive 380ms var(--fx-ease) both;
+  animation-delay: var(--seat-delay, 0ms);
+}
+
+body.has-cinema-effects .seat-button.is-selected-pop {
+  animation: cinema-seat-pop 300ms var(--fx-ease) both;
+}
+
+body.has-cinema-effects .booking-total output.is-counting,
+body.has-cinema-effects [data-booking-summary-total].is-counting {
+  animation: cinema-total-tick 240ms var(--fx-ease) both;
+}
+
+body.has-cinema-effects .booking-confirmation.is-ticket-entering {
+  position: relative;
+  overflow: hidden;
+  animation: cinema-ticket-enter 460ms var(--fx-ease) both;
+}
+
+body.has-cinema-effects .booking-confirmation.is-ticket-entering > :not(.cinema-confetti) {
+  position: relative;
+  z-index: 1;
+}
+
+body.has-cinema-effects .cinema-confetti {
+  position: absolute;
+  z-index: 0;
+  top: 12px;
+  left: var(--confetti-x, 50%);
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--confetti-color, var(--color-cyan));
+  opacity: 0;
+  transform: translateY(8px) rotate(0deg);
+  animation: cinema-confetti-pop 640ms var(--fx-ease) both;
+  animation-delay: var(--confetti-delay, 0ms);
+  pointer-events: none;
+}
+
+body.has-cinema-effects.fx-off-global {
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+
+body.has-cinema-effects.fx-off-global main {
+  animation: none !important;
+  transform: none !important;
+}
+
+body.has-cinema-effects.fx-off-global .cinema-reveal-item[data-cinema-reveal-group="global"],
+body.has-cinema-effects.fx-off-global .cinema-reveal-item[data-cinema-reveal-group="global"].is-visible {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+body.has-cinema-effects.fx-off-global .site-header,
+body.has-cinema-effects.fx-off-global .primary-nav,
+body.has-cinema-effects.fx-off-global .primary-links a::after,
+body.has-cinema-effects.fx-off-global .menu-toggle-icon span,
+body.has-cinema-effects.fx-off-global button:not(:disabled),
+body.has-cinema-effects.fx-off-global a[href] {
+  transition: none !important;
+}
+
+body.has-cinema-effects.fx-off-global .booking-link::after,
+body.has-cinema-effects.fx-off-global .banner-action-booking::after,
+body.has-cinema-effects.fx-off-global .booking-next-button::after,
+body.has-cinema-effects.fx-off-global .booking-confirm-button::after,
+body.has-cinema-effects.fx-off-global .clear-filters-button::after,
+body.has-cinema-effects.fx-off-global .movie-details-button::after,
+body.has-cinema-effects.fx-off-global .movie-dialog-booking::after {
+  animation: none !important;
+  opacity: 0 !important;
+  transform: none !important;
+}
+
+body.has-cinema-effects.fx-off-global .site-header.is-scrolled,
+body.has-cinema-effects.fx-off-global button:not(:disabled):active,
+body.has-cinema-effects.fx-off-global a[href]:active,
+body.has-cinema-effects.fx-off-global .primary-nav {
+  transform: none !important;
+}
+
+body.has-cinema-effects.fx-off-global .page-scroll-progress {
+  display: none;
+}
+
+body.has-cinema-effects.fx-off-global .home-banner::before,
+body.has-cinema-effects.fx-off-global .movie-section::before,
+body.has-cinema-effects.fx-off-global .watch-section::before,
+body.has-cinema-effects.fx-off-global .booking-section::before,
+body.has-cinema-effects.fx-off-global .home-banner::after {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+body.has-cinema-effects.fx-off-global .home-banner::before,
+body.has-cinema-effects.fx-off-global .movie-section::before,
+body.has-cinema-effects.fx-off-global .watch-section::before,
+body.has-cinema-effects.fx-off-global .booking-section::before {
+  opacity: 0 !important;
+}
+
+body.has-cinema-effects.fx-off-home .banner-slide.is-changing .banner-copy,
+body.has-cinema-effects.fx-off-home .banner-slide.is-changing .banner-art,
+body.has-cinema-effects.fx-off-home .banner-slide.is-changing .banner-title,
+body.has-cinema-effects.fx-off-home .banner-slide.is-changing .banner-description,
+body.has-cinema-effects.fx-off-home .banner-slide.is-changing .banner-actions,
+body.has-cinema-effects.fx-off-home .banner-poster.is-ken-burns,
+body.has-cinema-effects.fx-off-home .cinema-marquee-track,
+body.has-cinema-effects.fx-off-home .home-banner::after {
+  animation: none !important;
+}
+
+body.has-cinema-effects.fx-off-home .cinema-marquee-track,
+body.has-cinema-effects.fx-off-home .banner-poster {
+  transform: none !important;
+}
+
+body.has-cinema-effects.fx-off-movies .cinema-reveal-item[data-cinema-reveal-group="movies"],
+body.has-cinema-effects.fx-off-movies .cinema-reveal-item[data-cinema-reveal-group="movies"].is-visible {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+body.has-cinema-effects.fx-off-movies .movie-card,
+body.has-cinema-effects.fx-off-movies .movie-card-poster,
+body.has-cinema-effects.fx-off-movies .movie-dialog-panel,
+body.has-cinema-effects.fx-off-movies .movie-dialog::backdrop {
+  animation: none !important;
+  transition: none !important;
+}
+
+body.has-cinema-effects.fx-off-movies .movie-card:hover,
+body.has-cinema-effects.fx-off-movies .movie-card:hover .movie-card-poster {
+  transform: none !important;
+}
+
+body.has-cinema-effects.fx-off-watch .online-player-screen::after,
+body.has-cinema-effects.fx-off-watch .online-preview-play::before,
+body.has-cinema-effects.fx-off-watch .online-preview-play::after {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+body.has-cinema-effects.fx-off-booking .booking-progress::after,
+body.has-cinema-effects.fx-off-booking .booking-step-panel,
+body.has-cinema-effects.fx-off-booking .seat-button,
+body.has-cinema-effects.fx-off-booking .booking-total output,
+body.has-cinema-effects.fx-off-booking [data-booking-summary-total],
+body.has-cinema-effects.fx-off-booking .booking-confirmation,
+body.has-cinema-effects.fx-off-booking .cinema-confetti {
+  animation: none !important;
+  transition: none !important;
+}
+
+body.has-cinema-effects.fx-off-booking .booking-progress::after {
+  transform: scaleX(0) !important;
+}
+
+body.has-cinema-effects.fx-off-booking .cinema-seat-enter,
+body.has-cinema-effects.fx-off-booking .seat-button.is-selected-pop,
+body.has-cinema-effects.fx-off-booking .booking-step-panel.is-step-entering,
+body.has-cinema-effects.fx-off-booking .booking-step-panel.is-step-leaving,
+body.has-cinema-effects.fx-off-booking .booking-confirmation.is-ticket-entering {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+@keyframes cinema-page-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cinema-page-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cinema-button-sheen {
+  0% { opacity: 0; transform: translateX(-150%) skewX(-18deg); }
+  18% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(440%) skewX(-18deg); }
+}
+
+@keyframes cinema-light-drift {
+  from { opacity: 0.38; transform: translate3d(-12px, 8px, 0) scale(0.96); }
+  to { opacity: 0.72; transform: translate3d(18px, -15px, 0) scale(1.06); }
+}
+
+@keyframes cinema-dust-drift {
+  from { opacity: 0.16; transform: translate3d(0, 5px, 0); }
+  to { opacity: 0.38; transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes cinema-card-exit {
+  to { opacity: 0; transform: scale(0.965); }
+}
+
+@keyframes cinema-banner-copy-in {
+  from { opacity: 0.25; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cinema-banner-art-in {
+  from { opacity: 0.25; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cinema-banner-line-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cinema-ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.075); }
+}
+
+@keyframes cinema-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.333%); }
+}
+
+@keyframes cinema-dialog-enter {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes cinema-dialog-exit {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.97) translateY(5px); }
+}
+
+@keyframes cinema-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cinema-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes cinema-player-breathe {
+  0%, 100% { opacity: 0.16; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes cinema-play-ripple {
+  0% { opacity: 0.55; transform: scale(0.82); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes cinema-step-out {
+  to { opacity: 0; transform: translateX(-12px); }
+}
+
+@keyframes cinema-step-in {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cinema-screen-sweep {
+  0%, 62% { opacity: 0; transform: translateX(-170%); }
+  70% { opacity: 0.7; }
+  82%, 100% { opacity: 0; transform: translateX(610%); }
+}
+
+@keyframes cinema-seat-arrive {
+  from { opacity: 0; transform: translateY(7px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cinema-seat-pop {
+  0% { transform: scale(0.94); }
+  65% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cinema-total-tick {
+  from { opacity: 0.45; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cinema-ticket-enter {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes cinema-confetti-pop {
+  0% { opacity: 0; transform: translateY(8px) rotate(0deg); }
+  18% { opacity: 0.88; }
+  100% { opacity: 0; transform: translateY(-34px) rotate(95deg); }
+}
+
+body:not(.has-cinema-effects) *,
+body:not(.has-cinema-effects) *::before,
+body:not(.has-cinema-effects) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+body:not(.has-cinema-effects) .movie-card:hover,
+body:not(.has-cinema-effects) .movie-card:hover .movie-card-poster,
+body:not(.has-cinema-effects) .booking-choice-card:not(:disabled):hover,
+body:not(.has-cinema-effects) .seat-button:hover:not(:disabled):not(.is-selected) {
+  transform: none !important;
+}
+
+body:not(.has-cinema-effects) .page-scroll-progress {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  body.has-cinema-effects .home-banner::after {
+    opacity: 0.22;
+    background-size: 150px 145px, 190px 180px, 240px 220px, 280px 260px;
+  }
+
+  body.has-cinema-effects .movie-card:hover {
+    transform: translateY(-3px);
+  }
+
+  body.has-cinema-effects .movie-card:hover .movie-card-poster {
+    transform: scale(1.02);
+  }
+}
+
+@media (hover: none) {
+  body.has-cinema-effects .movie-card:hover {
+    transform: none;
+  }
+
+  body.has-cinema-effects .movie-card:hover .movie-card-poster {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  body.has-cinema-effects,
+  body.has-cinema-effects *,
+  body.has-cinema-effects *::before,
+  body.has-cinema-effects *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  body.has-cinema-effects .cinema-reveal-item,
+  body.has-cinema-effects .cinema-reveal-item.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  body.has-cinema-effects .movie-card:hover,
+  body.has-cinema-effects .movie-card:hover .movie-card-poster,
+  body.has-cinema-effects .booking-choice-card:not(:disabled):hover,
+  body.has-cinema-effects .seat-button:hover:not(:disabled):not(.is-selected) {
+    transform: none !important;
+  }
+
+  body.has-cinema-effects button:not(:disabled):active,
+  body.has-cinema-effects a[href]:active,
+  body.has-cinema-effects .primary-nav {
+    transform: none !important;
+  }
+
+  body.has-cinema-effects .cinema-marquee-track {
+    transform: none !important;
+  }
+
+  body.has-cinema-effects .page-scroll-progress {
+    display: none;
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/jpeg" href="assets/logo-web.jpg">
+    <link rel="apple-touch-icon" href="assets/logo-web.jpg">
+    <meta name="theme-color" content="#071b3d">
+    <title>Galaxy Cinema | Xem phim</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <script src="js/watch.js" defer></script>
+  </head>
+  <body class="has-cinema-effects" data-page="watch">
+    <div data-site-header></div>
+    <main>
+      <section id="xem-phim" class="watch-section" aria-labelledby="watch-heading">
+        <div class="watch-section-inner" data-reveal>
+          <header class="movie-section-heading">
+            <p class="section-eyebrow">Khám phá phim</p>
+            <h1 id="watch-heading">Xem phim trực tuyến</h1>
+            <p class="booking-status" data-watch-link-status role="status" aria-live="polite" hidden></p>
+          </header>
+          <section class="online-player" aria-labelledby="online-player-title">
+            <div class="online-player-heading">
+              <div>
+                <p class="section-eyebrow">Trình phát</p>
+                <h2 id="online-player-title" data-online-player-title tabindex="-1">Chọn phim để xem thử</h2>
+                <p class="online-player-description" data-online-player-description></p>
+              </div>
+            </div>
+            <div class="online-player-screen" data-online-player-screen>
+              <div class="online-preview-placeholder">
+                <span class="online-preview-play" aria-hidden="true">▶</span>
+                <p>Bản xem thử giao diện, không phát phim thật</p>
+              </div>
+            </div>
+          </section>
+          <div class="watch-discovery">
+            <header class="watch-discovery-heading"><h2>Chọn phim xem thử</h2></header>
+            <div class="movie-grid watch-film-grid" data-watch-film-grid></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

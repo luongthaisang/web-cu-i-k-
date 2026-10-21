@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/jpeg" href="assets/logo-web.jpg">
+    <link rel="apple-touch-icon" href="assets/logo-web.jpg">
+    <meta name="theme-color" content="#071b3d">
+    <title>Galaxy Cinema | Rạp &amp; suất chiếu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <script src="js/cinemas.js" defer></script>
+  </head>
+  <body class="has-cinema-effects" data-page="cinemas">
+    <div data-site-header></div>
+    <main>
+      <section id="rap-suat-chieu" class="cinemas-section" aria-labelledby="cinemas-heading">
+        <div class="cinemas-page-inner">
+          <header class="cinemas-page-heading" data-reveal>
+            <p class="section-eyebrow">Khám phá hệ thống rạp</p>
+            <h1 id="cinemas-heading">Rạp &amp; suất chiếu</h1>
+          </header>
+
+          <div class="cinema-city-filters" data-city-filters role="group" aria-label="Lọc rạp theo thành phố">
+            <button type="button" data-city-filter="all" aria-pressed="true">Tất cả</button>
+            <button type="button" data-city-filter="TP. Hồ Chí Minh" aria-pressed="false">TP. Hồ Chí Minh</button>
+            <button type="button" data-city-filter="Hà Nội" aria-pressed="false">Hà Nội</button>
+            <button type="button" data-city-filter="Đà Nẵng" aria-pressed="false">Đà Nẵng</button>
+          </div>
+
+          <p class="cinema-link-status" data-cinema-link-status role="status" aria-live="polite" hidden></p>
+
+          <div class="cinemas-layout">
+            <section class="cinema-directory" aria-labelledby="cinema-directory-heading" data-reveal>
+              <header class="cinema-region-heading">
+                <p class="section-eyebrow">Chọn địa điểm</p>
+                <h2 id="cinema-directory-heading">Danh sách rạp</h2>
+              </header>
+              <div class="cinema-list" data-cinema-list></div>
+            </section>
+
+            <section class="cinema-schedule-panel" aria-labelledby="schedule-heading" data-reveal>
+              <header class="cinema-schedule-heading">
+                <p class="section-eyebrow" data-schedule-city></p>
+                <h2 id="schedule-heading">Lịch chiếu</h2>
+                <p class="cinema-schedule-name" data-schedule-cinema></p>
+              </header>
+              <div class="schedule-date-scroller" data-schedule-dates role="group" aria-label="Chọn ngày chiếu"></div>
+              <div class="schedule-film-filter">
+                <label for="schedule-film-filter">Lọc theo phim</label>
+                <select id="schedule-film-filter" data-schedule-film-filter>
+                  <option value="">Tất cả phim</option>
+                </select>
+              </div>
+              <div class="screening-list" data-schedule-list aria-live="polite"></div>
+              <div class="schedule-empty-state" data-schedule-empty role="status" hidden>
+                <h3>Chưa có suất chiếu phù hợp</h3>
+                <p>Thử chọn ngày khác hoặc xem tất cả phim tại rạp này.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

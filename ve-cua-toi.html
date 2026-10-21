@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/jpeg" href="assets/logo-web.jpg">
+    <link rel="apple-touch-icon" href="assets/logo-web.jpg">
+    <meta name="theme-color" content="#071b3d">
+    <title>Galaxy Cinema | Vé của tôi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <script src="js/tickets.js" defer></script>
+  </head>
+  <body class="has-cinema-effects" data-page="tickets">
+    <div data-site-header></div>
+    <main>
+      <section class="tickets-section" aria-labelledby="tickets-heading">
+        <div class="tickets-section-inner" data-reveal>
+          <header class="tickets-page-heading">
+            <p class="section-eyebrow">Vé mẫu</p>
+            <h1 id="tickets-heading" tabindex="-1">Vé của tôi</h1>
+          </header>
+          <p class="tickets-status" data-tickets-status role="status" aria-live="polite" hidden></p>
+          <div class="ticket-list" data-ticket-list></div>
+          <section class="ticket-empty-state" data-ticket-empty hidden aria-labelledby="ticket-empty-heading">
+            <h2 id="ticket-empty-heading">Bạn chưa có vé mẫu nào</h2>
+            <p>Các vé mẫu đã tạo sẽ xuất hiện tại đây.</p>
+            <a class="ticket-primary-link" href="dat-ve.html">Đặt vé</a>
+          </section>
+        </div>
+      </section>
+      <dialog class="ticket-delete-dialog" data-ticket-delete-dialog aria-labelledby="ticket-delete-heading" aria-describedby="ticket-delete-description">
+        <div class="ticket-delete-panel">
+          <h2 id="ticket-delete-heading">Xóa vé mẫu?</h2>
+          <p id="ticket-delete-description">Bạn có chắc muốn xóa vé <strong data-ticket-delete-code></strong>?</p>
+          <div class="ticket-delete-actions">
+            <button class="ticket-cancel-button" type="button" data-ticket-delete-cancel>Giữ lại vé</button>
+            <button class="ticket-delete-button" type="button" data-ticket-delete-confirm>Xóa vé</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

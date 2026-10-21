@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/jpeg" href="assets/logo-web.jpg">
+    <link rel="apple-touch-icon" href="assets/logo-web.jpg">
+    <meta name="theme-color" content="#071b3d">
+    <title>Galaxy Cinema | Đặt vé</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <script src="js/booking.js" defer></script>
+  </head>
+  <body class="has-cinema-effects" data-page="booking">
+    <div data-site-header></div>
+    <main>
+      <section id="dat-ve" class="booking-section" aria-labelledby="booking-heading">
+        <div class="booking-section-inner" data-reveal>
+          <header class="booking-section-heading">
+            <h1 id="booking-heading" tabindex="-1">Đặt vé</h1>
+            <a class="booking-schedule-link" href="rap-suat-chieu.html">Xem lịch chiếu các rạp</a>
+          </header>
+
+          <ol class="booking-progress" data-booking-progress aria-label="Tiến trình đặt vé">
+            <li><button type="button" data-booking-go-step="0" aria-current="step">1. Phim</button></li>
+            <li><button type="button" data-booking-go-step="1" disabled>2. Rạp</button></li>
+            <li><button type="button" data-booking-go-step="2" disabled>3. Ngày</button></li>
+            <li><button type="button" data-booking-go-step="3" disabled>4. Suất chiếu</button></li>
+            <li><button type="button" data-booking-go-step="4" disabled>5. Ghế</button></li>
+            <li><button type="button" data-booking-go-step="5" disabled>6. Xác nhận</button></li>
+          </ol>
+
+          <div class="booking-layout">
+            <div class="booking-main">
+              <form class="booking-flow" data-booking-flow>
+                <div class="booking-step-panel" data-booking-step-panel="0">
+                  <label for="booking-film">Chọn phim</label>
+                  <select id="booking-film" data-booking-select="film"><option value="">Chọn phim</option></select>
+                </div>
+                <div class="booking-step-panel" data-booking-step-panel="1" hidden>
+                  <p class="booking-choice-label" id="booking-cinema-label">Chọn rạp</p>
+                  <select id="booking-cinema" data-booking-select="cinema" disabled hidden><option value="">Chọn rạp</option></select>
+                  <div class="booking-choice-grid" data-booking-choice-grid="cinema" role="group" aria-labelledby="booking-cinema-label"></div>
+                </div>
+                <div class="booking-step-panel" data-booking-step-panel="2" hidden>
+                  <p class="booking-choice-label" id="booking-date-label">Chọn ngày chiếu</p>
+                  <select id="booking-date" data-booking-select="date" disabled hidden><option value="">Chọn ngày chiếu</option></select>
+                  <div class="booking-choice-grid booking-date-choices" data-booking-choice-grid="date" role="group" aria-labelledby="booking-date-label"></div>
+                </div>
+                <div class="booking-step-panel" data-booking-step-panel="3" hidden>
+                  <p class="booking-choice-label" id="booking-showtime-label">Chọn suất chiếu</p>
+                  <select id="booking-showtime" data-booking-select="showtime" disabled hidden><option value="">Chọn suất chiếu</option></select>
+                  <div class="booking-choice-grid booking-time-choices" data-booking-choice-grid="showtime" role="group" aria-labelledby="booking-showtime-label"></div>
+                </div>
+                <div class="booking-step-panel" data-booking-step-panel="4" hidden>
+                  <div class="booking-seat-heading">
+                    <h2 id="booking-seat-heading">Chọn ghế</h2>
+                    <p>Hàng A–C là ghế thường; hàng D–E là ghế VIP; hàng F là ghế đôi. Sơ đồ chỉ là mô phỏng.</p>
+                  </div>
+                  <div class="seat-map-screen" aria-hidden="true">MÀN HÌNH</div>
+                  <div class="seat-map-scroll" tabindex="0" role="region" aria-label="Sơ đồ ghế, cuộn ngang nếu cần">
+                    <div class="seat-map" data-seat-map role="group" aria-labelledby="booking-seat-heading" aria-describedby="seat-map-help"></div>
+                  </div>
+                  <p id="seat-map-help" class="seat-map-help">Chọn ghế trống bằng chuột, Enter hoặc phím cách.</p>
+                  <div class="seat-map-legend" role="group" aria-label="Chú giải trạng thái ghế">
+                    <span><b class="seat-legend-empty" aria-hidden="true">○</b> Ghế trống</span>
+                    <span><b class="seat-legend-selected" aria-hidden="true">✓</b> Ghế đã chọn</span>
+                    <span><b class="seat-legend-unavailable" aria-hidden="true">×</b> Không khả dụng</span>
+                  </div>
+                  <div class="booking-total" aria-live="polite">
+                    <span>Tổng tiền</span>
+                    <output data-booking-total>0 đồng</output>
+                  </div>
+                  <section class="booking-price-panel" aria-labelledby="booking-price-heading">
+                    <h2 id="booking-price-heading">Giá vé mẫu</h2>
+                    <p>Lịch chiếu và giá vé dưới đây là dữ liệu minh họa.</p>
+                    <ul data-booking-prices></ul>
+                  </section>
+                </div>
+                <div class="booking-step-panel" data-booking-step-panel="5" hidden>
+                  <button class="booking-confirm-button" type="button" data-booking-confirm disabled>Tạo vé</button>
+                  <div class="booking-confirmation" data-booking-confirmation role="status" aria-live="polite" tabindex="-1" hidden>
+                    <h2>Tạo vé thành công</h2>
+                    <p>Mã vé: <strong data-booking-ticket-code></strong></p>
+                    <a class="booking-view-tickets" href="ve-cua-toi.html">Xem vé của tôi</a>
+                    <button class="booking-confirm-close" type="button" data-booking-confirm-close>Đóng thông báo</button>
+                  </div>
+                </div>
+                <div class="booking-step-actions">
+                  <button class="booking-back-button" type="button" data-booking-back disabled>Quay lại</button>
+                  <button class="booking-next-button" type="button" data-booking-next disabled>Tiếp tục</button>
+                </div>
+              </form>
+              <p class="booking-status" data-booking-status role="status" aria-live="polite">Chọn phim để bắt đầu.</p>
+            </div>
+            <aside class="booking-sidebar" aria-labelledby="booking-summary-heading">
+              <section class="booking-selection-summary" data-booking-summary>
+                <h2 id="booking-summary-heading">Vé của bạn</h2>
+                <dl>
+                  <div><dt>Phim</dt><dd data-booking-summary-film>Chưa chọn</dd></div>
+                  <div><dt>Rạp</dt><dd data-booking-summary-cinema>Chưa chọn</dd></div>
+                  <div><dt>Ngày</dt><dd data-booking-summary-date>Chưa chọn</dd></div>
+                  <div><dt>Giờ</dt><dd data-booking-summary-showtime>Chưa chọn</dd></div>
+                  <div><dt>Ghế</dt><dd data-booking-summary-seats>Chưa chọn</dd></div>
+                  <div><dt>Tổng tiền</dt><dd data-booking-summary-total>0 đồng</dd></div>
+                </dl>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

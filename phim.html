@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/jpeg" href="assets/logo-web.jpg">
+    <link rel="apple-touch-icon" href="assets/logo-web.jpg">
+    <meta name="theme-color" content="#071b3d">
+    <title>Galaxy Cinema | Phim</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <script src="js/movies.js" defer></script>
+  </head>
+  <body class="has-cinema-effects" data-page="movies">
+    <div data-site-header></div>
+    <main>
+      <section class="movie-section" id="phim" aria-labelledby="movies-page-heading">
+        <div class="movie-section-inner" data-reveal>
+          <header class="movie-section-heading">
+            <p class="section-eyebrow">Khám phá phim</p>
+            <h1 id="movies-page-heading">Phim</h1>
+            <p class="booking-status" data-movie-link-status role="status" aria-live="polite" hidden></p>
+          </header>
+
+          <div class="movie-filter-panel" role="search" aria-label="Tìm và lọc phim">
+            <div class="movie-filter-control movie-search-control">
+              <label for="movie-search">Tìm phim theo tên</label>
+              <input id="movie-search" name="movie-search" type="search" placeholder="Nhập tên phim..." autocomplete="off">
+            </div>
+            <div class="movie-filter-control">
+              <label for="movie-genre">Thể loại</label>
+              <select id="movie-genre" name="movie-genre">
+                <option value="">Tất cả thể loại</option>
+              </select>
+            </div>
+            <div class="movie-filter-control">
+              <label for="movie-status">Trạng thái chiếu</label>
+              <select id="movie-status" name="movie-status">
+                <option value="">Tất cả trạng thái</option>
+                <option value="đang chiếu">Đang chiếu</option>
+                <option value="sắp chiếu">Sắp chiếu</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="movie-empty-state" data-film-empty role="status" hidden>
+            <p>Không tìm thấy phim phù hợp với các bộ lọc hiện tại.</p>
+            <button class="clear-filters-button" type="button" data-clear-film-filters>Xóa bộ lọc</button>
+          </div>
+        </div>
+      </section>
+      <section class="movie-section" id="phim-dang-chieu" aria-labelledby="now-showing-heading">
+        <div class="movie-section-inner" data-reveal>
+          <header class="movie-section-heading">
+            <p class="section-eyebrow">Danh sách phim</p>
+            <h2 id="now-showing-heading">Phim đang chiếu</h2>
+          </header>
+          <div class="movie-category">
+            <div class="movie-grid" data-film-grid="đang chiếu"></div>
+            <p class="movie-category-empty" data-film-category-empty="đang chiếu" hidden>Không có phim đang chiếu khớp với bộ lọc hiện tại.</p>
+          </div>
+        </div>
+      </section>
+      <section class="movie-section movie-section-upcoming" id="phim-sap-chieu" aria-labelledby="upcoming-heading">
+        <div class="movie-section-inner" data-reveal>
+          <header class="movie-section-heading">
+            <p class="section-eyebrow">Sắp ra mắt</p>
+            <h2 id="upcoming-heading">Phim sắp chiếu</h2>
+          </header>
+          <div class="movie-category">
+            <div class="movie-grid" data-film-grid="sắp chiếu"></div>
+            <p class="movie-category-empty" data-film-category-empty="sắp chiếu" hidden>Không có phim sắp chiếu khớp với bộ lọc hiện tại.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="movie-dialog" data-movie-dialog aria-labelledby="movie-dialog-title" aria-describedby="movie-dialog-description">
+      <div class="movie-dialog-panel">
+        <button class="movie-dialog-close" type="button" data-movie-dialog-close aria-label="Đóng hộp thoại">×</button>
+        <div class="movie-dialog-layout">
+          <div class="movie-dialog-poster-frame"><img class="movie-dialog-poster" data-dialog-poster alt=""></div>
+          <div class="movie-dialog-information">
+            <p class="section-eyebrow" data-dialog-status></p>
+            <h2 id="movie-dialog-title" class="movie-dialog-title" data-dialog-title></h2>
+            <p id="movie-dialog-description" class="movie-dialog-description" data-dialog-description></p>
+            <dl class="movie-dialog-facts">
+              <div><dt>Thể loại</dt><dd data-dialog-genre></dd></div>
+              <div><dt>Thời lượng</dt><dd data-dialog-duration></dd></div>
+            </dl>
+            <section class="movie-trailer" aria-labelledby="movie-trailer-heading">
+              <h3 id="movie-trailer-heading">Trailer</h3>
+              <div class="movie-trailer-placeholder" role="img" aria-label="Khu vực trailer minh họa; chưa nhúng video">
+                <span class="movie-trailer-play" aria-hidden="true">▶</span>
+                <p>Trailer phim</p>
+                <small>Khu vực xem trước minh họa</small>
+              </div>
+            </section>
+            <div class="movie-dialog-actions">
+              <a class="movie-dialog-watch" data-dialog-action="watch" href="xem-phim.html">Xem phim</a>
+              <a class="movie-dialog-booking" data-dialog-action="booking" href="dat-ve.html">Đặt vé</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <div data-site-footer></div>
+  </body>
+</html>
