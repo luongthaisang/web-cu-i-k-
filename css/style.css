@@ -699,53 +699,6 @@ body.has-movie-dialog-open {
   overflow-wrap: anywhere;
 }
 
-.movie-trailer h3 {
-  margin: 0 0 0.65rem;
-  font-size: 1.05rem;
-}
-
-.movie-trailer-placeholder {
-  display: flex;
-  min-height: 150px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 1rem;
-  color: var(--color-text-secondary);
-  background:
-    radial-gradient(ellipse at center, rgb(8 120 209 / 30%), transparent 55%),
-    linear-gradient(135deg, #06152f, #0b2852);
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 10px;
-  text-align: center;
-}
-
-.movie-trailer-play {
-  display: grid;
-  width: 46px;
-  height: 46px;
-  place-items: center;
-  padding-left: 3px;
-  color: var(--color-white);
-  background: rgb(255 255 255 / 12%);
-  border: 1px solid rgb(255 255 255 / 54%);
-  border-radius: 50%;
-}
-
-.movie-trailer-placeholder p,
-.movie-trailer-placeholder small {
-  margin: 0;
-}
-
-.movie-trailer-placeholder p {
-  font-weight: 750;
-}
-
-.movie-trailer-placeholder small {
-  color: var(--color-text-secondary);
-}
-
 .movie-dialog-actions {
   display: flex;
   flex-wrap: wrap;
